@@ -3,8 +3,8 @@
   "short_name": "Goodlad Twinstars",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f4f7fb",
-  "theme_color": "#f4f7fb",
+  "background_color": "#E6F0FA",
+  "theme_color": "#E6F0FA",
   "icons": [
     {
       "src": "BrandAssets/GOODLAD_TWINSTARS_logo_white_bg.png",

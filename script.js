@@ -1,9 +1,8 @@
-
 "use strict";
 
 /*
   Goodlad Twinstars website interactions.
-  Safe defaults: no secrets, no assumed backend, consent-gated analytics.
+  Safe defaults: no secrets, consent-gated analytics, Formspark submission, interactive workbench & accordion.
 */
 
 const siteConfig = Object.assign({
@@ -48,7 +47,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function showCookieBanner() {
     if (!cookieBanner) return;
-
     const saved = getCookie();
     cookieBanner.classList.toggle(
       "visible",
@@ -58,8 +56,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function setConsent(value) {
     if (!cookieBanner) return;
-
-    const consent = value === "accepted" ? "accepted" : "declined";
+    const consent = value === "accept" || value === "accepted" ? "accepted" : "declined";
     setCookie(consent);
     cookieBanner.classList.remove("visible");
     document.body.dataset.cookieConsent = consent;
@@ -83,7 +80,6 @@ document.addEventListener("DOMContentLoaded", () => {
         setConsent(button.dataset.cookieConsent);
       });
     });
-
     showCookieBanner();
   }
 
@@ -105,7 +101,6 @@ document.addEventListener("DOMContentLoaded", () => {
       } catch (_) {
         return;
       }
-
       if (!target) return;
 
       event.preventDefault();
@@ -120,66 +115,15 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Scroll-reveal animations.
-  const revealElements = [
-    ...document.querySelectorAll(
-      ".hero > *, .trust, .section-head, .card, .approach, .cta-panel, footer"
-    )
-  ];
-
-  if (prefersReducedMotion || !("IntersectionObserver" in window)) {
-    revealElements.forEach((element) => {
-      element.style.opacity = "1";
-      element.style.transform = "none";
-    });
-  } else {
-    revealElements.forEach((element) => {
-      element.style.opacity = "0";
-      element.style.transform = "translateY(16px)";
-      element.style.transition =
-        "opacity 550ms ease, transform 550ms ease";
-    });
-
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.style.opacity = "1";
-        entry.target.style.transform = "translateY(0)";
-        observer.unobserve(entry.target);
-      });
-    }, {
-      threshold: 0.12,
-      rootMargin: "0px 0px -35px 0px"
-    });
-
-    revealElements.forEach((element) => revealObserver.observe(element));
-  }
-
-  // Subtle card interaction.
-  document.querySelectorAll(".card, .visual, .cta-panel").forEach((element) => {
-    element.addEventListener("mouseenter", () => {
-      if (prefersReducedMotion) return;
-      element.style.transition =
-        "transform 220ms ease, box-shadow 220ms ease";
-      element.style.transform = "translateY(-3px)";
-    });
-
-    element.addEventListener("mouseleave", () => {
-      element.style.transform = "translateY(0)";
-    });
-  });
-
   // Active navigation state.
   const sections = [...document.querySelectorAll("section[id]")];
-
-  if ("IntersectionObserver" in window && navLinks.length) {
+  if ("IntersectionObserver" in window && navLinks.length && sections.length) {
     const sectionObserver = new IntersectionObserver((entries) => {
       const visible = entries
         .filter((entry) => entry.isIntersecting)
         .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
 
       if (!visible.length) return;
-
       const activeId = visible[0].target.id;
 
       navLinks.forEach((link) => {
@@ -197,6 +141,129 @@ document.addEventListener("DOMContentLoaded", () => {
     sections.forEach((section) => sectionObserver.observe(section));
   }
 
+  // Execution Workbench Tab Switcher
+  const workbenchData = {
+    whatsapp: {
+      route: "POST /v1/tenants/clinic-ops/webhooks/whatsapp",
+      latency: "p95 latency: 142ms",
+      input: `{
+  "tenant_id": "tn_094_clinic_ops",
+  "channel": "whatsapp_cloud_api",
+  "intent": "reschedule_slot",
+  "requested_window": "2026-12-08T16:30:00+05:30"
+}`,
+      output: `{
+  "status": "confirmed",
+  "resource_lock": "slot_chair_02",
+  "template_dispatched": "slot_confirmed_v3",
+  "idempotency_key": "evt_88410c9a"
+}`,
+      summary: "Tenant isolation enforced via row-level security and signed webhook verification.",
+      audit: "schema_valid: true"
+    },
+    knowledge: {
+      route: "POST /v1/knowledge/query?scope=operations_sop",
+      latency: "p95 latency: 218ms",
+      input: `{
+  "workspace_id": "ws_enterprise_ops",
+  "actor_role": "operations_lead",
+  "query": "Escalation threshold for batch QA variance?",
+  "require_citations": true
+}`,
+      output: `{
+  "answer": "Halt line and notify QA lead when variance exceeds 1.8%.",
+  "citation": "SOP-QA-2026.pdf#section-4.2",
+  "confidence_bound": 0.97,
+  "unverified_claims": 0
+}`,
+      summary: "Strict document-grounded retrieval prevents hallucinated operational guidance.",
+      audit: "citations_verified: 1/1"
+    },
+    ops: {
+      route: "POST /v1/workflows/reconcile-invoices",
+      latency: "p95 latency: 185ms",
+      input: `{
+  "batch_id": "inv_2026_12_06",
+  "source_erp": "erp_connector",
+  "records_queued": 48,
+  "auto_approve_limit_inr": 25000
+}`,
+      output: `{
+  "matched_exact": 45,
+  "flagged_for_review": 3,
+  "ledger_commit_id": "tx_99201b",
+  "operator_digest_sent": true
+}`,
+      summary: "Deterministic rule engine reconciles routine entries and routes exceptions to staff.",
+      audit: "ledger_balanced: true"
+    }
+  };
+
+  const tabButtons = document.querySelectorAll(".wb-tab");
+  const wbRoute = document.getElementById("wb-route");
+  const wbLatency = document.getElementById("wb-latency");
+  const wbInput = document.getElementById("wb-input");
+  const wbOutput = document.getElementById("wb-output");
+  const wbSummary = document.getElementById("wb-summary");
+  const wbAudit = document.getElementById("wb-audit");
+
+  if (tabButtons.length && wbRoute) {
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-tab");
+        const payload = workbenchData[key];
+        if (!payload) return;
+
+        tabButtons.forEach((b) => b.setAttribute("aria-selected", "false"));
+        btn.setAttribute("aria-selected", "true");
+
+        wbRoute.textContent = payload.route;
+        wbLatency.textContent = payload.latency;
+        wbInput.textContent = payload.input;
+        wbOutput.textContent = payload.output;
+        wbSummary.textContent = payload.summary;
+        wbAudit.textContent = payload.audit;
+      });
+    });
+  }
+
+  // Expandable Core Systems Accordion
+  const indexRows = document.querySelectorAll(".index-row");
+  indexRows.forEach((row) => {
+    const trigger = row.querySelector(".index-trigger");
+    const mark = row.querySelector(".index-toggle-mark");
+    if (!trigger || !mark) return;
+
+    trigger.addEventListener("click", () => {
+      const isOpen = row.getAttribute("data-open") === "true";
+      indexRows.forEach((r) => {
+        r.setAttribute("data-open", "false");
+        r.querySelector(".index-trigger")?.setAttribute("aria-expanded", "false");
+        const m = r.querySelector(".index-toggle-mark");
+        if (m) m.textContent = "+";
+      });
+      if (!isOpen) {
+        row.setAttribute("data-open", "true");
+        trigger.setAttribute("aria-expanded", "true");
+        mark.textContent = "−";
+      }
+    });
+  });
+
+  // Magnetic tactile hover on Primary Hero CTA
+  const magneticCta = document.getElementById("magnetic-cta");
+  if (magneticCta && !prefersReducedMotion) {
+    magneticCta.addEventListener("mousemove", (e) => {
+      const rect = magneticCta.getBoundingClientRect();
+      const x = (e.clientX - rect.left - rect.width / 2) * 0.14;
+      const y = (e.clientY - rect.top - rect.height / 2) * 0.14;
+      magneticCta.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+    });
+    magneticCta.addEventListener("mouseleave", () => {
+      magneticCta.style.transform = "translate3d(0, 0, 0)";
+    });
+  }
+
   // Contact form validation and submission.
   if (form && formError && formSuccess) {
     const fields = {
@@ -210,19 +277,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function setFieldError(field, message) {
       if (!field) return;
-
       field.setAttribute("aria-invalid", String(Boolean(message)));
-
       const container = field.closest(".field");
       if (container) container.dataset.error = message || "";
-
       if (message) formError.textContent = message;
     }
 
     function clearMessages() {
       formError.textContent = "";
       formSuccess.textContent = "";
-
       Object.values(fields).forEach((field) => {
         if (field) field.setAttribute("aria-invalid", "false");
       });
@@ -249,42 +312,30 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      if (
-        email.length > 150 ||
-        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
-      ) {
+      if (email.length > 150 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         setFieldError(fields.email, "Enter a valid email address.");
         fields.email?.focus();
         return;
       }
 
       if (message.length < 20) {
-        setFieldError(
-          fields.message,
-          "Please provide a brief of at least 20 characters."
-        );
+        setFieldError(fields.message, "Please provide a brief of at least 20 characters.");
         fields.message?.focus();
         return;
       }
 
       if (!consent) {
-        setFieldError(
-          fields.consent,
-          "Please confirm that you want to be contacted."
-        );
+        setFieldError(fields.consent, "Please confirm that you want to be contacted.");
         fields.consent?.focus();
         return;
       }
 
       if (!siteConfig.formEndpoint) {
-        formError.textContent =
-          "The form is not connected yet. Please configure a form endpoint before launch.";
+        formError.textContent = "The form is not connected yet. Please configure a form endpoint before launch.";
         return;
       }
 
-      // Best-effort client-side cooldown. The server must also rate-limit.
       let lastSubmit = 0;
-
       try {
         lastSubmit = Number(localStorage.getItem(lastSubmitKey) || 0);
       } catch (_) {
@@ -292,10 +343,8 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       const remaining = 30000 - (Date.now() - lastSubmit);
-
       if (remaining > 0) {
-        formError.textContent =
-          `Please wait ${Math.ceil(remaining / 1000)} seconds before trying again.`;
+        formError.textContent = `Please wait ${Math.ceil(remaining / 1000)} seconds before trying again.`;
         return;
       }
 
@@ -334,8 +383,7 @@ document.addEventListener("DOMContentLoaded", () => {
         formSuccess.textContent = "Your enquiry has been sent successfully.";
         form.reset();
       } catch (_) {
-        formError.textContent =
-          "We could not send your enquiry. Please try again later.";
+        formError.textContent = "We could not send your enquiry. Please try again later.";
       } finally {
         if (submitButton) submitButton.disabled = false;
       }
@@ -351,7 +399,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Ignore placeholder anchors.
   document.querySelectorAll('a[href="#"]').forEach((link) => {
     link.addEventListener("click", (event) => event.preventDefault());
   });

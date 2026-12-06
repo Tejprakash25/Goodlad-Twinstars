@@ -1,880 +1,1554 @@
+<!--
+  Theme: Ice Blue (#E6F0FA) 60% / Ocean (#174A7C) 30% / Aqua Green (#2FD3A0) 10%
+  Shape: Editorial 7/5 Split Hero + Inverted Execution Workbench + Expandable Systems Index + 4-Stage Delivery Rail + Contact Intake
+  Strict 3-Color Focal Rule: Aqua Green (#2FD3A0) used ONLY on (1) hero image directional light, (2) one headline word, (3) primary hero CTA button.
+-->
 <!doctype html>
 <html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f4f7fb" />
-    <meta
-            name="description"
-            content="Goodlad Twinstars helps enterprises turn fragmented documents into connected, searchable, evidence-backed intelligence."
-    />
-    <meta
-            name="keywords"
-            content="document intelligence, enterprise AI, knowledge graph, semantic retrieval, Goodlad Twinstars"
-    />
-    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Goodlad Twinstars | Document Intelligence" />
-    <meta
-            property="og:description"
-            content="Goodlad Twinstars builds enterprise AI systems that transform fragmented documents into connected, searchable and actionable knowledge."
-    />
-    <meta property="og:image" content="BrandAssets/GOODLAD_TWINSTARS_logo_white_bg.png" />
-    <meta property="og:image:alt" content="Goodlad Twinstars logo" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Goodlad Twinstars | Document Intelligence" />
-    <meta
-            name="twitter:description"
-            content="Transform fragmented documents into connected, searchable and actionable intelligence."
-    />
-    <meta name="twitter:image" content="BrandAssets/GOODLAD_TWINSTARS_logo_white_bg.png" />
-    <meta name="twitter:image:alt" content="Goodlad Twinstars logo" />
-    <meta name="format-detection" content="telephone=no,email=no,address=no" />
-    <meta http-equiv="x-ua-compatible" content="ie=edge" />
-
-    <!-- Set this to the final production URL when deployed -->
-    <!-- <link rel="canonical" href="https://your-domain.example/" /> -->
-
-    <title>Goodlad Twinstars | Document Intelligence</title>
-    <link rel="icon" type="image/svg+xml" href="BrandAssets/GOODLAD_TWINSTARS_logo_white_bg.svg" />
-    <link rel="manifest" href="site.webmanifest" />
-    <script src="script.js" defer></script>
-    <style>
-        :root {
-          --ink: #263d5b;
-          --muted: #68788c;
-          --blue: #42668f;
-          --violet: #594187;
-          --surface: #f4f7fb;
-          --line: #e3eaf2;
-          --dark: #dce3ed;
-          --white: #ffffff;
-          --shadow-soft: 8px 8px 18px rgba(38, 61, 91, 0.08), -8px -8px 18px rgba(255, 255, 255, 0.8);
-          --shadow-pressed: inset 4px 4px 10px rgba(194, 206, 220, 0.8), inset -4px -4px 10px rgba(255, 255, 255, 0.9);
-          --danger: #b84d5b;
-          --success: #2c7a69;
-          --focus: #5c86c8;
-          --max-width: 1160px;
-        }
-
-        * { box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        body {
-          margin: 0;
-          background: var(--surface);
-          color: var(--ink);
-          font: 16px/1.65 "Inter", "Segoe UI", Arial, sans-serif;
-          text-rendering: optimizeLegibility;
-        }
-
-        a {
-          color: inherit;
-          text-decoration: none;
-        }
-
-        a:focus-visible,
-        button:focus-visible,
-        input:focus-visible,
-        textarea:focus-visible,
-        select:focus-visible {
-          outline: 3px solid rgba(92, 134, 200, 0.5);
-          outline-offset: 2px;
-        }
-
-        img {
-          max-width: 100%;
-          display: block;
-        }
-
-        .wrap {
-          width: min(var(--max-width), calc(100% - 56px));
-          margin: 0 auto;
-        }
-
-        header {
-          min-height: 94px;
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 26px;
-          border-bottom: 1px solid var(--line);
-          position: sticky;
-          top: 0;
-          background: rgba(244, 247, 251, 0.86);
-          backdrop-filter: blur(10px);
-          z-index: 10;
-        }
-
-        .logo-link {
-          display: flex;
-          align-items: center;
-          flex: 0 1 240px;
-          min-width: 0;
-        }
-
-        .logo {
-          display: block;
-          width: 100%;
-          max-width: 240px;
-          height: auto;
-          object-fit: contain;
-          mix-blend-mode: multiply;
-        }
-
-        nav {
-          display: flex;
-          gap: 30px;
-          color: var(--muted);
-          font-size: 13px;
-          font-weight: 600;
-        }
-
-        nav a {
-          position: relative;
-        }
-
-        nav a[aria-current="location"] {
-          color: var(--violet);
-        }
-
-        nav a:hover {
-          color: var(--violet);
-        }
-
-        .contact {
-          padding: 11px 17px;
-          border-radius: 12px;
-          font-size: 13px;
-          font-weight: 700;
-          background: var(--surface);
-          box-shadow: 5px 5px 11px var(--dark), -5px -5px 11px #ffffff;
-          white-space: nowrap;
-        }
-
-        .hero {
-          padding: 78px 0 56px;
-          display: grid;
-          grid-template-columns: 1.06fr .94fr;
-          align-items: center;
-          gap: 54px;
-        }
-
-        .eyebrow {
-          color: var(--violet);
-          font-size: 11px;
-          font-weight: 800;
-          letter-spacing: 0.14em;
-          text-transform: uppercase;
-        }
-
-        h1 {
-          margin: 20px 0;
-          font-size: clamp(40px, 5vw, 64px);
-          line-height: 1.06;
-          letter-spacing: -0.055em;
-          font-weight: 720;
-        }
-
-        .lead {
-          max-width: 640px;
-          color: var(--muted);
-          font-size: 16px;
-        }
-
-        .actions {
-          display: flex;
-          align-items: center;
-          gap: 14px;
-          flex-wrap: wrap;
-          margin-top: 28px;
-        }
-
-        .btn {
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          padding: 13px 18px;
-          border-radius: 12px;
-          font-size: 13px;
-          font-weight: 750;
-          transition: transform 0.2s ease, box-shadow 0.2s ease;
-          border: 0;
-          cursor: pointer;
-        }
-
-        .btn:hover {
-          transform: translateY(-2px);
-        }
-
-        .primary {
-          color: #ffffff;
-          background: linear-gradient(120deg, var(--violet), var(--blue) 68%, #4d9db4);
-          box-shadow: 5px 5px 11px #d7dfeb, -4px -4px 10px #ffffff;
-        }
-
-        .secondary {
-          background: var(--surface);
-          box-shadow: 5px 5px 11px var(--dark), -5px -5px 11px #ffffff;
-          color: var(--ink);
-        }
-
-        .visual {
-          padding: 24px;
-          border-radius: 22px;
-          background: var(--surface);
-          box-shadow: 10px 10px 24px var(--dark), -10px -10px 24px #ffffff;
-        }
-
-        .visual-top {
-          display: flex;
-          justify-content: space-between;
-          gap: 12px;
-          margin-bottom: 17px;
-          color: var(--muted);
-          font-size: 10px;
-          font-weight: 800;
-          letter-spacing: 0.1em;
-        }
-
-        .flow {
-          display: grid;
-          gap: 12px;
-        }
-
-        .node {
-          padding: 16px 17px;
-          border-radius: 13px;
-          background: var(--surface);
-          box-shadow: inset 3px 3px 6px #e0e6ef, inset -3px -3px 6px #ffffff;
-        }
-
-        .node b {
-          display: block;
-          font-size: 14px;
-          font-weight: 750;
-        }
-
-        .node small {
-          display: block;
-          margin-top: 3px;
-          color: var(--muted);
-          font-size: 12px;
-        }
-
-        .num {
-          float: right;
-          color: var(--blue);
-          font-size: 10px;
-          font-weight: 850;
-        }
-
-        .connector {
-          color: #7d9bb6;
-          text-align: center;
-          font-size: 17px;
-          line-height: 12px;
-        }
-
-        .trust {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 24px;
-          padding: 20px 0;
-          border-top: 1px solid var(--line);
-          color: var(--muted);
-          font-size: 10px;
-          font-weight: 800;
-          letter-spacing: 0.12em;
-        }
-
-        section.content-section {
-          padding: 70px 0;
-        }
-
-        .section-head {
-          max-width: 720px;
-          margin-bottom: 30px;
-        }
-
-        .section-head p,
-        .approach p,
-        .card p,
-        .legal-copy p,
-        .legal-copy li,
-        .contact-copy p {
-          color: var(--muted);
-          font-size: 15px;
-        }
-
-        h2 {
-          margin: 0 0 14px;
-          font-size: clamp(31px, 4vw, 45px);
-          line-height: 1.1;
-          letter-spacing: -0.045em;
-        }
-
-        .cards {
-          display: grid;
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 18px;
-        }
-
-        .card {
-          padding: 25px;
-          border-radius: 17px;
-          background: var(--surface);
-          box-shadow: 7px 7px 16px var(--dark), -7px -7px 16px #ffffff;
-        }
-
-        .icon {
-          display: grid;
-          place-items: center;
-          width: 38px;
-          height: 38px;
-          margin-bottom: 22px;
-          border-radius: 12px;
-          color: var(--violet);
-          font-size: 11px;
-          font-weight: 850;
-          background: var(--surface);
-          box-shadow: inset 2px 2px 5px #dfe6f0, inset -2px -2px 5px #ffffff;
-        }
-
-        .card h3 {
-          margin: 0 0 9px;
-          font-size: 17px;
-        }
-
-        .card p {
-          margin: 0;
-          font-size: 13px;
-        }
-
-        .approach {
-          display: grid;
-          grid-template-columns: 0.8fr 1.2fr;
-          gap: 42px;
-          padding: 38px;
-          border-radius: 22px;
-          background: var(--surface);
-          box-shadow: 7px 7px 16px var(--dark), -7px -7px 16px #ffffff;
-        }
-
-        .approach p {
-          margin: 0;
-        }
-
-        .cta-section {
-          padding: 18px 0 90px;
-        }
-
-        .cta-panel {
-          display: grid;
-          grid-template-columns: 0.9fr 1.1fr;
-          gap: 28px;
-          padding: 28px;
-          border-radius: 22px;
-          background: linear-gradient(135deg, rgba(89, 65, 135, 0.08), rgba(66, 102, 143, 0.06));
-          box-shadow: 7px 7px 16px var(--dark), -7px -7px 16px #ffffff;
-        }
-
-        .contact-copy h2 {
-          margin-bottom: 10px;
-        }
-
-        .contact-copy p {
-          margin: 0;
-        }
-
-        .contact-details {
-          display: grid;
-          gap: 8px;
-          margin-top: 24px;
-          font-size: 14px;
-        }
-
-        .contact-details a {
-          color: var(--ink);
-          font-weight: 650;
-          text-decoration: underline;
-          text-decoration-color: rgba(89, 65, 135, 0.35);
-          text-underline-offset: 3px;
-        }
-
-        .contact-details a:hover {
-          color: var(--violet);
-          text-decoration-color: currentColor;
-        }
-
-        .contact-form {
-          display: grid;
-          gap: 14px;
-        }
-
-        .form-grid {
-          display: grid;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 14px;
-        }
-
-        .field {
-          display: grid;
-          gap: 6px;
-        }
-
-        .field label {
-          font-size: 12px;
-          color: var(--muted);
-          font-weight: 700;
-        }
-
-        .field input,
-        .field textarea {
-          border: 1px solid var(--line);
-          background: rgba(255, 255, 255, 0.5);
-          border-radius: 12px;
-          padding: 12px 14px;
-          color: var(--ink);
-          font: inherit;
-          box-shadow: inset 2px 2px 6px rgba(194, 206, 220, 0.36), inset -2px -2px 6px rgba(255, 255, 255, 0.8);
-        }
-
-        .field textarea {
-          min-height: 130px;
-          resize: vertical;
-        }
-
-        .field input::placeholder,
-        .field textarea::placeholder {
-          color: #8290a1;
-        }
-
-        .field input[aria-invalid="true"],
-        .field textarea[aria-invalid="true"] {
-          border-color: var(--danger);
-          box-shadow: inset 1px 1px 3px rgba(184, 77, 91, 0.2), inset -1px -1px 3px rgba(255, 255, 255, 0.7);
-        }
-
-        .form-error,
-        .form-success {
-          min-height: 20px;
-          font-size: 12px;
-          margin: 0;
-        }
-
-        .form-error {
-          color: var(--danger);
-        }
-
-        .form-success {
-          color: var(--success);
-        }
-
-        .honeypot {
-          position: absolute;
-          left: -9999px;
-          opacity: 0;
-          pointer-events: none;
-        }
-
-        .legal {
-          padding: 44px 0 84px;
-        }
-
-        .legal-shell {
-          background: var(--surface);
-          border-radius: 22px;
-          box-shadow: 7px 7px 16px var(--dark), -7px -7px 16px #ffffff;
-          padding: 34px clamp(20px, 3vw, 40px);
-        }
-
-        .legal-copy h1 {
-          margin-bottom: 16px;
-        }
-
-        .legal-copy h2 {
-          font-size: clamp(24px, 2vw, 36px);
-          margin: 28px 0 12px;
-        }
-
-        .legal-copy ul,
-        .legal-copy ol {
-          padding-left: 1.2rem;
-          color: var(--muted);
-        }
-
-        footer {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          gap: 14px;
-          padding: 23px 0;
-          border-top: 1px solid var(--line);
-          color: var(--muted);
-          font-size: 11px;
-          flex-wrap: wrap;
-        }
-
-        .footer-links {
-          display: flex;
-          gap: 14px;
-          flex-wrap: wrap;
-        }
-
-        .footer-contact {
-          display: flex;
-          gap: 14px;
-          flex-wrap: wrap;
-        }
-
-        .footer-contact a {
-          color: var(--ink);
-          font-weight: 650;
-        }
-
-        .footer-contact a:hover {
-          color: var(--violet);
-        }
-
-        .cookie-banner {
-          position: fixed;
-          left: 16px;
-          right: 16px;
-          bottom: 16px;
-          background: rgba(27, 42, 58, 0.96);
-          color: #edf6ff;
-          border-radius: 16px;
-          box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
-          padding: 16px 18px;
-          display: none;
-          align-items: center;
-          justify-content: space-between;
-          gap: 18px;
-          z-index: 50;
-        }
-
-        .cookie-banner.visible {
-          display: flex;
-        }
-
-        .cookie-banner p {
-          margin: 0;
-          font-size: 14px;
-          max-width: 640px;
-        }
-
-        .cookie-actions {
-          display: flex;
-          gap: 10px;
-          flex-wrap: wrap;
-        }
-
-        .cookie-btn {
-          border: 0;
-          border-radius: 10px;
-          padding: 10px 12px;
-          font: inherit;
-          cursor: pointer;
-          font-weight: 700;
-        }
-
-        .cookie-btn.primary {
-          background: linear-gradient(120deg, #7a62b8, #4a79b4);
-          color: #fff;
-        }
-
-        .cookie-btn.secondary {
-          background: rgba(255, 255, 255, 0.08);
-          color: #f2f7ff;
-        }
-
-        @media (max-width: 850px) {
-          header {
-            flex-wrap: wrap;
-            padding: 18px 0;
-          }
-
-          .logo-link {
-            flex-basis: 220px;
-          }
-
-          nav {
-            order: 3;
-            width: 100%;
-            justify-content: space-between;
-            gap: 14px;
-          }
-
-          .hero,
-          .cta-panel,
-          .approach {
-            grid-template-columns: 1fr;
-            gap: 34px;
-            padding-top: 56px;
-          }
-
-          .cards {
-            grid-template-columns: 1fr;
-          }
-        }
-
-        @media (max-width: 520px) {
-          .wrap {
-            width: calc(100% - 34px);
-          }
-
-          .logo-link {
-  display: inline-flex;
-  align-items: center;
-  flex: 0 0 auto;
-  min-width: 0;
-}
-
-.logo {
-  display: block;
-  width: clamp(180px, 42vw, 220px);
-  height: auto;
-  object-fit: contain;
-}
-
-          .contact {
-            margin-left: auto;
-          }
-
-          nav {
-            display: none;
-          }
-
-          .hero {
-            padding-top: 42px;
-          }
-
-          .visual {
-            padding: 17px;
-          }
-
-          .visual-top {
-            font-size: 8px;
-          }
-
-          .trust {
-            gap: 12px;
-          }
-
-          .form-grid {
-            grid-template-columns: 1fr;
-          }
-
-          .cookie-banner {
-            flex-direction: column;
-            align-items: flex-start;
-          }
-
-          footer {
-            flex-direction: column;
-            align-items: flex-start;
-          }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          html { scroll-behavior: auto; }
-          * {
-            animation-duration: 0.001ms !important;
-            animation-iteration-count: 1 !important;
-            transition-duration: 0.001ms !important;
-          }
-        }
-    </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#E6F0FA" />
+  <meta
+    name="description"
+    content="Goodlad Twinstars is an early-stage venture focused on Enterprise AI, intelligent business automation, enterprise knowledge management, WhatsApp and voice automation, and industry-specific business software."
+  />
+  <meta
+    name="keywords"
+    content="enterprise AI, business automation, enterprise knowledge management, WhatsApp automation, voice automation, custom business software, Goodlad Twinstars"
+  />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Goodlad Twinstars | Enterprise AI &amp; Business Automation" />
+  <meta
+    property="og:description"
+    content="Developing AI-powered products for enterprise knowledge management, WhatsApp and voice automation, and industry-specific business operations."
+  />
+  <meta property="og:image" content="BrandAssets/GOODLAD_TWINSTARS_logo_white_bg.png" />
+  <meta property="og:image:alt" content="Goodlad Twinstars logo" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Goodlad Twinstars | Enterprise AI &amp; Business Automation" />
+  <meta
+    name="twitter:description"
+    content="Practical, scalable software for enterprise knowledge management, WhatsApp and voice automation, and industry-specific business operations."
+  />
+  <meta name="twitter:image" content="BrandAssets/GOODLAD_TWINSTARS_logo_white_bg.png" />
+  <meta name="twitter:image:alt" content="Goodlad Twinstars logo" />
+  <meta name="format-detection" content="telephone=no,email=no,address=no" />
+  <meta http-equiv="x-ua-compatible" content="ie=edge" />
+
+  <!-- Set this to the final production URL when deployed -->
+  <!-- <link rel="canonical" href="https://your-domain.example/" /> -->
+
+  <title>Goodlad Twinstars | Enterprise AI &amp; Business Automation</title>
+  <link rel="icon" type="image/svg+xml" href="BrandAssets/GOODLAD_TWINSTARS_logo_white_bg.svg" />
+  <link rel="manifest" href="site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="script.js" defer></script>
+  <script src="https://unpkg.com/@dotlottie/player-component@2.7.12/dist/dotlottie-player.mjs" type="module"></script>
+
+  <style>
+    :root {
+      /* 60% Dominant Quiet Foundation — Ice Blue Ramp */
+      --background: #E6F0FA;
+      --background-subtle: #DCE8F6;
+      --background-elevated: #EFF6FC;
+      --border: #C2D6EC;
+
+      /* 30% Supporting Surface & Ink — Ocean Ramp */
+      --ocean: #174A7C;
+      --ocean-deep: #103559;
+      --ocean-surface-alt: #133E68;
+      --ocean-border: #2A5E92;
+      --foreground: #103559;
+      --muted-foreground: #3D668F;
+      --card: #EFF6FC;
+      --card-foreground: #103559;
+
+      /* 10% High-Contrast Focal Accent — Aqua Green (STRICTLY 3 TARGETS ONLY) */
+      --accent-focal: #2FD3A0;
+      --accent-focal-hover: #26BD8E;
+      --accent-focal-ink: #082921;
+
+      /* Semantic Status Tokens */
+      --danger: #B42318;
+      --success: #103559;
+
+      /* Typography Tokens */
+      --font-display: 'Instrument Serif', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Unified Geometry & Motion */
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --ease-tactile: cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      overflow-x: clip;
+      scroll-behavior: smooth;
+      background-color: var(--background);
+      color: var(--foreground);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      overflow-x: clip;
+      background-color: var(--background);
+      color: var(--foreground);
+    }
+
+    ::selection {
+      background-color: var(--ocean);
+      color: var(--background);
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--ocean);
+      outline-offset: 2px;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+      font-family: var(--font-mono);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+
+    /* Header Navigation (64px height, 1px hairline border) */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 68px;
+      background-color: rgba(230, 240, 250, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo-link {
+      display: inline-flex;
+      align-items: center;
+      flex: 0 1 196px;
+      min-width: 0;
+      text-decoration: none;
+    }
+
+    .logo {
+      width: 100%;
+      max-width: 196px;
+      height: auto;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted-foreground);
+      text-decoration: none;
+      transition: color 160ms var(--ease-tactile);
+    }
+
+    .nav-link:hover,
+    .nav-link[aria-current="location"] {
+      color: var(--ocean-deep);
+    }
+
+    /* Secondary Header Action (Ocean 30% — NOT Aqua Green) */
+    .btn-secondary-nav {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 36px;
+      padding: 0 16px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--background-elevated);
+      background-color: var(--ocean);
+      border: 1px solid var(--ocean);
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 160ms var(--ease-tactile);
+    }
+
+    .btn-secondary-nav:hover {
+      background-color: var(--ocean-deep);
+    }
+
+    /* Hero Section — 7/5 Asymmetric Split */
+    .hero-section {
+      padding-top: 56px;
+      padding-bottom: 64px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-meta-tag {
+      display: inline-flex;
+      align-items: center;
+      height: 28px;
+      padding: 0 10px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      color: var(--ocean);
+      background-color: var(--background-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(44px, 5.2vw, 64px);
+      font-weight: 400;
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+      color: var(--ocean-deep);
+      margin-bottom: 20px;
+      max-width: 15ch;
+      overflow-wrap: break-word;
+    }
+
+    /* TARGET 1 OF 3 FOR AQUA GREEN (10%): ONE HEADLINE WORD ONLY */
+    .hero-title .focal-word {
+      color: var(--accent-focal);
+      background-color: var(--ocean-deep);
+      padding: 0 10px 4px;
+      border-radius: var(--radius-sm);
+      display: inline-block;
+      line-height: 1.02;
+    }
+
+    .hero-lead {
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--muted-foreground);
+      max-width: 54ch;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    /* TARGET 2 OF 3 FOR AQUA GREEN (10%): PRIMARY CTA BUTTON ONLY */
+    .btn-primary-focal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 20px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent-focal-ink);
+      background-color: var(--accent-focal);
+      border: 1px solid var(--ocean-deep);
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 160ms var(--ease-tactile), transform 160ms var(--ease-tactile);
+    }
+
+    .btn-primary-focal:hover {
+      background-color: var(--accent-focal-hover);
+    }
+
+    .btn-ghost-ocean {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      padding: 0 18px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ocean-deep);
+      background-color: var(--background-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      transition: border-color 160ms var(--ease-tactile), background-color 160ms var(--ease-tactile);
+    }
+
+    .btn-ghost-ocean:hover {
+      border-color: var(--ocean);
+      background-color: var(--background-subtle);
+    }
+
+    .hero-spec-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      gap: 16px;
+    }
+
+    .spec-item-label {
+      font-size: 12px;
+      color: var(--muted-foreground);
+      margin-bottom: 4px;
+    }
+
+    .spec-item-value {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ocean-deep);
+    }
+
+    /* Hero Media Frame — TARGET 3 OF 3 FOR AQUA GREEN (10%): LIGHT ON HERO IMAGE ONLY */
+    .hero-media-column {
+      position: relative;
+      min-width: 0;
+    }
+
+    .hero-photo-frame {
+      position: relative;
+      border: 1px solid var(--ocean);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background-color: var(--ocean-deep);
+      aspect-ratio: 4 / 4.4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 24px 96px;
+    }
+
+    .hero-photo-frame dotlottie-player {
+      width: 100%;
+      height: 100%;
+      max-width: 420px;
+      max-height: 420px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-image-light {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 82% 18%, rgba(47, 211, 160, 0.36) 0%, rgba(47, 211, 160, 0.08) 38%, transparent 68%),
+        linear-gradient(180deg, rgba(16, 53, 89, 0.04) 0%, rgba(16, 53, 89, 0.45) 100%);
+    }
+
+    .hero-caption-card {
+      position: absolute;
+      z-index: 3;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      padding: 14px 16px;
+      background-color: rgba(16, 53, 89, 0.92);
+      border: 1px solid var(--ocean-border);
+      border-radius: var(--radius-sm);
+      color: var(--background-elevated);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .caption-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--background-elevated);
+    }
+
+    .caption-sub {
+      font-size: 12px;
+      color: #B6CFE8;
+    }
+
+    .caption-badge {
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--ocean-border);
+      background-color: var(--ocean);
+      color: var(--background-elevated);
+      white-space: nowrap;
+    }
+
+    /* Section 2: Inverted Ocean (30%) Execution Workbench */
+    .workbench-section {
+      background-color: var(--ocean);
+      color: var(--background-elevated);
+      padding-top: 64px;
+      padding-bottom: 64px;
+      border-bottom: 1px solid var(--ocean-deep);
+    }
+
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .section-title-light {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 3.6vw, 44px);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--background-elevated);
+      max-width: 22ch;
+    }
+
+    .section-desc-light {
+      font-size: 15px;
+      color: #C7DCF2;
+      max-width: 44ch;
+    }
+
+    .workbench-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      border: 1px solid var(--ocean-border);
+      border-radius: var(--radius-md);
+      background-color: var(--ocean-deep);
+      overflow: hidden;
+    }
+
+    .workbench-tabs {
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--ocean-border);
+      background-color: var(--ocean-surface-alt);
+    }
+
+    .wb-tab {
+      text-align: left;
+      padding: 20px;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--ocean-border);
+      color: #C7DCF2;
+      cursor: pointer;
+      transition: background-color 160ms var(--ease-tactile), color 160ms var(--ease-tactile);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .wb-tab:last-child {
+      border-bottom: none;
+    }
+
+    .wb-tab:hover {
+      background-color: rgba(230, 240, 250, 0.06);
+      color: var(--background-elevated);
+    }
+
+    .wb-tab[aria-selected="true"] {
+      background-color: var(--ocean-deep);
+      color: var(--background-elevated);
+      box-shadow: inset 3px 0 0 var(--background);
+    }
+
+    .wb-tab-index {
+      font-size: 12px;
+      color: #96B8DB;
+    }
+
+    .wb-tab-title {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .wb-tab-sub {
+      font-size: 13px;
+      color: #B4CEE8;
+      line-height: 1.4;
+    }
+
+    .workbench-stage {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .stage-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--ocean-border);
+    }
+
+    .stage-route {
+      font-size: 13px;
+      color: var(--background);
+    }
+
+    .stage-latency {
+      font-size: 12px;
+      padding: 3px 8px;
+      border: 1px solid var(--ocean-border);
+      border-radius: var(--radius-sm);
+      color: #C7DCF2;
+    }
+
+    .stage-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    .stage-pane {
+      padding: 16px;
+      background-color: var(--ocean-surface-alt);
+      border: 1px solid var(--ocean-border);
+      border-radius: var(--radius-sm);
+    }
+
+    .pane-label {
+      font-size: 12px;
+      color: #96B8DB;
+      margin-bottom: 10px;
+    }
+
+    .pane-code {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--background-elevated);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .stage-footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--ocean-border);
+      font-size: 13px;
+      color: #C7DCF2;
+    }
+
+    /* Section 3: Studio Context + Expandable Core Systems Index */
+    .systems-section {
+      padding-top: 64px;
+      padding-bottom: 64px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title-dark {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 3.6vw, 44px);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--ocean-deep);
+      max-width: 22ch;
+    }
+
+    .section-desc-dark {
+      font-size: 15px;
+      color: var(--muted-foreground);
+      max-width: 46ch;
+    }
+
+    .systems-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .studio-photo-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background-color: var(--card);
+      overflow: hidden;
+    }
+
+    .studio-photo-card img {
+      width: 100%;
+      aspect-ratio: 16 / 11;
+      object-fit: cover;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .studio-photo-meta {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .studio-photo-meta h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ocean-deep);
+    }
+
+    .studio-photo-meta p {
+      font-size: 14px;
+      color: var(--muted-foreground);
+      line-height: 1.5;
+    }
+
+    .systems-index {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background-color: var(--card);
+      overflow: hidden;
+    }
+
+    .index-row {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .index-row:last-child {
+      border-bottom: none;
+    }
+
+    .index-trigger {
+      width: 100%;
+      padding: 20px;
+      background: transparent;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--ocean-deep);
+      transition: background-color 160ms var(--ease-tactile);
+    }
+
+    .index-trigger:hover {
+      background-color: var(--background-subtle);
+    }
+
+    .index-left {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+    }
+
+    .index-num {
+      font-size: 13px;
+      color: var(--ocean);
+    }
+
+    .index-name {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ocean-deep);
+    }
+
+    .index-toggle-mark {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      color: var(--ocean);
+      background-color: var(--background);
+      flex-shrink: 0;
+    }
+
+    .index-panel {
+      padding: 0 20px 20px 52px;
+      display: none;
+    }
+
+    .index-row[data-open="true"] .index-panel {
+      display: block;
+    }
+
+    .index-panel p {
+      font-size: 14px;
+      color: var(--muted-foreground);
+      max-width: 56ch;
+      margin-bottom: 12px;
+    }
+
+    .index-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .index-tag {
+      font-size: 12px;
+      padding: 3px 8px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--background);
+      color: var(--ocean-deep);
+    }
+
+    /* Section 4: 4-Stage Engineering Delivery Rail */
+    .process-section {
+      padding-top: 64px;
+      padding-bottom: 64px;
+      border-bottom: 1px solid var(--border);
+      background-color: var(--background-subtle);
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .process-card {
+      padding: 20px;
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .process-step-num {
+      font-size: 12px;
+      color: var(--ocean);
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .process-card h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ocean-deep);
+      margin-top: 14px;
+      margin-bottom: 8px;
+    }
+
+    .process-card p {
+      font-size: 14px;
+      color: var(--muted-foreground);
+      line-height: 1.5;
+    }
+
+    .process-artifact {
+      font-size: 12px;
+      color: var(--ocean);
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Section 5: Contact & Architecture Intake (Ocean 30% UI) */
+    .intake-section {
+      padding-top: 64px;
+      padding-bottom: 64px;
+    }
+
+    .intake-box {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      border: 1px solid var(--ocean);
+      border-radius: var(--radius-md);
+      background-color: var(--card);
+      overflow: hidden;
+    }
+
+    .intake-info {
+      padding: 32px;
+      background-color: var(--ocean);
+      color: var(--background-elevated);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .intake-info h2 {
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .intake-info p {
+      font-size: 14px;
+      color: #C7DCF2;
+      line-height: 1.55;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid var(--ocean-border);
+      font-size: 14px;
+    }
+
+    .contact-details a {
+      color: var(--background-elevated);
+      text-decoration: underline;
+      text-decoration-color: rgba(230, 240, 250, 0.45);
+      text-underline-offset: 3px;
+      width: fit-content;
+    }
+
+    .contact-details a:hover {
+      text-decoration-color: var(--background-elevated);
+    }
+
+    .contact-form {
+      padding: 32px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ocean-deep);
+    }
+
+    .field input[type="text"],
+    .field input[type="email"],
+    .field textarea {
+      width: 100%;
+      padding: 0 12px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--ocean-deep);
+      background-color: var(--background);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      transition: border-color 160ms var(--ease-tactile);
+    }
+
+    .field input[type="text"],
+    .field input[type="email"] {
+      height: 38px;
+    }
+
+    .field textarea {
+      min-height: 112px;
+      padding: 10px 12px;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--ocean);
+    }
+
+    .field input[aria-invalid="true"],
+    .field textarea[aria-invalid="true"] {
+      border-color: var(--danger);
+    }
+
+    .consent-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted-foreground);
+      cursor: pointer;
+    }
+
+    .consent-label input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--ocean);
+    }
+
+    .honeypot {
+      position: absolute;
+      left: -9999px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .btn-submit-ocean {
+      height: 40px;
+      padding: 0 20px;
+      width: fit-content;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--background-elevated);
+      background-color: var(--ocean);
+      border: 1px solid var(--ocean-deep);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: background-color 160ms var(--ease-tactile);
+    }
+
+    .btn-submit-ocean:hover {
+      background-color: var(--ocean-deep);
+    }
+
+    .btn-submit-ocean:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .form-error,
+    .form-success {
+      font-size: 13px;
+      min-height: 18px;
+    }
+
+    .form-error {
+      color: var(--danger);
+    }
+
+    .form-success {
+      color: var(--success);
+      font-weight: 500;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 28px;
+      padding-bottom: 28px;
+      background-color: var(--background);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--muted-foreground);
+    }
+
+    .footer-contact,
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-contact a {
+      color: var(--ocean-deep);
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .footer-links a {
+      color: var(--muted-foreground);
+      text-decoration: none;
+    }
+
+    .footer-contact a:hover,
+    .footer-links a:hover {
+      color: var(--ocean-deep);
+      text-decoration: underline;
+    }
+
+    /* Cookie Banner (Ocean 30% — Hairline, No Gradients) */
+    .cookie-banner {
+      position: fixed;
+      left: 20px;
+      right: 20px;
+      bottom: 20px;
+      max-width: 960px;
+      margin: 0 auto;
+      background-color: var(--ocean-deep);
+      color: var(--background-elevated);
+      border: 1px solid var(--ocean-border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      z-index: 50;
+    }
+
+    .cookie-banner.visible {
+      display: flex;
+    }
+
+    .cookie-banner p {
+      font-size: 13.5px;
+      color: #D2E4F5;
+      max-width: 640px;
+    }
+
+    .cookie-actions {
+      display: flex;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .cookie-btn {
+      height: 34px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 160ms var(--ease-tactile);
+    }
+
+    .cookie-btn.primary {
+      background-color: var(--background);
+      color: var(--ocean-deep);
+      border: 1px solid var(--background);
+    }
+
+    .cookie-btn.primary:hover {
+      background-color: var(--background-subtle);
+    }
+
+    .cookie-btn.secondary {
+      background-color: transparent;
+      color: var(--background-elevated);
+      border: 1px solid var(--ocean-border);
+    }
+
+    .cookie-btn.secondary:hover {
+      background-color: var(--ocean);
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .workbench-shell,
+      .systems-layout,
+      .intake-box {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .workbench-tabs {
+        border-right: none;
+        border-bottom: 1px solid var(--ocean-border);
+      }
+
+      .process-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+
+      .stage-grid,
+      .process-grid,
+      .form-grid,
+      .hero-spec-strip {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .cookie-banner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
-<div class="wrap">
-    <header>
-        <a class="logo-link" href="#top" aria-label="Goodlad Twinstars home">
-            <img
-                    class="logo"
-                    src="./BrandAssets/GOODLAD_TWINSTARS_logo_white_bg.svg"
-                    alt="Goodlad Twinstars"
-                    width="965"
-                    height="330"
-            >
-        </a>
-        <nav aria-label="Main navigation">
-            <a href="#platform">Platform</a>
-            <a href="#capabilities">Capabilities</a>
-            <a href="#approach">Our approach</a>
-            <a href="privacy.html">Privacy</a>
-        </nav>
-        <a class="contact" href="#contact">Contact us ↗</a>
-    </header>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo-link" href="#top" aria-label="Goodlad Twinstars home">
+        <img
+          class="logo"
+          src="./BrandAssets/GOODLAD_TWINSTARS_logo_white_bg.svg"
+          alt="Goodlad Twinstars"
+          width="965"
+          height="330"
+        />
+      </a>
 
-    <main id="top">
-        <section class="hero" id="platform">
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#platform" class="nav-link">Platform</a>
+        <a href="#workbench" class="nav-link">Workbench</a>
+        <a href="#capabilities" class="nav-link">Capabilities</a>
+        <a href="#approach" class="nav-link">Our approach</a>
+        <a href="privacy.html" class="nav-link">Privacy</a>
+      </nav>
+
+      <a href="#contact" class="btn-secondary-nav">Contact us</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Section 1: Hero -->
+    <section class="hero-section" id="platform">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-meta-tag">
+            <span>Enterprise AI &amp; intelligent business automation</span>
+          </div>
+
+          <h1 class="hero-title">
+            Software systems that run business <span class="focal-word">operations</span> autonomously.
+          </h1>
+
+          <p class="hero-lead">
+            Goodlad Twinstars is an early-stage venture building AI-powered products for enterprise knowledge management, WhatsApp and voice automation, and industry-specific business operations through practical, scalable software.
+          </p>
+
+          <div class="hero-actions">
+            <!-- Primary CTA: 1 of 3 elements using Aqua Green (#2FD3A0) -->
+            <a href="#contact" class="btn-primary-focal" id="magnetic-cta">
+              <span>Request a consultation</span>
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M3.5 8h9M8.5 4l4 4-4 4" />
+              </svg>
+            </a>
+            <a href="#workbench" class="btn-ghost-ocean">Inspect live payloads</a>
+          </div>
+
+          <div class="hero-spec-strip">
             <div>
-                <div class="eyebrow">Enterprise AI · Document Intelligence</div>
-                <h1>Documents hold data. We reveal the intelligence.</h1>
-                <p class="lead">
-                    Goodlad Twinstars builds enterprise AI systems that transform fragmented documents
-                    into connected, searchable and actionable knowledge. Understand not just what a
-                    document says, but how its information relates across your organization.
-                </p>
-                <div class="actions">
-                    <a class="btn primary" href="#contact">Request a consultation ↗</a>
-                    <a class="btn secondary" href="#approach">Our approach</a>
-                </div>
+              <div class="spec-item-label">Knowledge systems</div>
+              <div class="spec-item-value tabular">Hybrid RAG &amp; Graph</div>
             </div>
-
-            <div class="visual" aria-label="Document intelligence workflow">
-                <div class="visual-top">
-                    <span>DOCUMENT INTELLIGENCE</span>
-                    <span>WORKFLOW / 01—04</span>
-                </div>
-                <div class="flow">
-                    <div class="node"><span class="num">01 / EXTRACT</span><b>Document ingestion</b><small>PDFs · Reports · Contracts · Records</small></div>
-                    <div class="connector">↓</div>
-                    <div class="node"><span class="num">02 / RETRIEVE</span><b>Semantic retrieval</b><small>Find meaning, context and relevant passages.</small></div>
-                    <div class="connector">↓</div>
-                    <div class="node"><span class="num">03 / CONNECT</span><b>Knowledge connections</b><small>Entities · Relationships · Cross-document context</small></div>
-                    <div class="connector">↓</div>
-                    <div class="node"><span class="num">04 / UNDERSTAND</span><b>Grounded insights</b><small>Answers linked to source evidence.</small></div>
-                </div>
+            <div>
+              <div class="spec-item-label">Automation channels</div>
+              <div class="spec-item-value tabular">WhatsApp &amp; Voice AI</div>
             </div>
-        </section>
-
-        <div class="trust" aria-label="Key capabilities">
-            <span>CONTEXT-AWARE AI</span>
-            <span>KNOWLEDGE GRAPH</span>
-            <span>ENTERPRISE DOCUMENTS</span>
+            <div>
+              <div class="spec-item-label">Architecture</div>
+              <div class="spec-item-value tabular">Multi-tenant scalable</div>
+            </div>
+          </div>
         </div>
 
-        <section class="content-section" id="capabilities">
-            <div class="section-head">
-                <h2>From isolated files to connected knowledge.</h2>
+        <!-- Hero Animation with Aqua Green (#2FD3A0) Directional Rim Light -->
+        <div class="hero-media-column">
+          <div class="hero-photo-frame">
+            <dotlottie-player
+              src="./BrandAssets/online-business.lottie"
+              background="transparent"
+              speed="1"
+              loop
+              autoplay
+              aria-label="Online business automation animation"
+            ></dotlottie-player>
+            <div class="hero-image-light" aria-hidden="true"></div>
+            <div class="hero-caption-card">
+              <div>
+                <div class="caption-title">Production orchestration layer</div>
+                <div class="caption-sub">Knowledge retrieval, messaging webhooks &amp; ops workflows</div>
+              </div>
+              <span class="caption-badge tabular">v2.4 active</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Inverted Ocean (30%) Execution Workbench -->
+    <section id="workbench" class="workbench-section">
+      <div class="container">
+        <div class="section-header-row">
+          <h2 class="section-title-light">Inspect deterministic payloads across three core product lines.</h2>
+          <p class="section-desc-light">
+            Select a module to inspect how Goodlad Twinstars structures webhook routing, evidence-backed knowledge retrieval, and operational automation.
+          </p>
+        </div>
+
+        <div class="workbench-shell">
+          <div class="workbench-tabs" role="tablist" aria-label="Automation modules">
+            <button class="wb-tab" role="tab" aria-selected="true" data-tab="whatsapp" type="button">
+              <span class="wb-tab-index tabular">01 / messaging</span>
+              <span class="wb-tab-title">WhatsApp &amp; voice automation</span>
+              <span class="wb-tab-sub">Multi-tenant webhook state machines for clinics, salons, real estate, and schools.</span>
+            </button>
+
+            <button class="wb-tab" role="tab" aria-selected="false" data-tab="knowledge" type="button">
+              <span class="wb-tab-index tabular">02 / knowledge</span>
+              <span class="wb-tab-title">Enterprise knowledge management</span>
+              <span class="wb-tab-sub">Permission-scoped document indexing with strict source-chunk verification.</span>
+            </button>
+
+            <button class="wb-tab" role="tab" aria-selected="false" data-tab="ops" type="button">
+              <span class="wb-tab-index tabular">03 / operations</span>
+              <span class="wb-tab-title">Industry business software</span>
+              <span class="wb-tab-sub">Automated scheduling, invoicing triggers, and operational state synchronization.</span>
+            </button>
+          </div>
+
+          <div class="workbench-stage" aria-live="polite">
+            <div class="stage-topbar">
+              <span class="stage-route tabular" id="wb-route">POST /v1/tenants/clinic-ops/webhooks/whatsapp</span>
+              <span class="stage-latency tabular" id="wb-latency">p95 latency: 142ms</span>
+            </div>
+
+            <div class="stage-grid">
+              <div class="stage-pane">
+                <div class="pane-label">Inbound event contract</div>
+                <pre class="pane-code" id="wb-input">{
+  "tenant_id": "tn_094_clinic_ops",
+  "channel": "whatsapp_cloud_api",
+  "intent": "reschedule_slot",
+  "requested_window": "2026-12-08T16:30:00+05:30"
+}</pre>
+              </div>
+
+              <div class="stage-pane">
+                <div class="pane-label">Committed state &amp; dispatch</div>
+                <pre class="pane-code" id="wb-output">{
+  "status": "confirmed",
+  "resource_lock": "slot_chair_02",
+  "template_dispatched": "slot_confirmed_v3",
+  "idempotency_key": "evt_88410c9a"
+}</pre>
+              </div>
+            </div>
+
+            <div class="stage-footer-bar">
+              <span id="wb-summary">Tenant isolation enforced via row-level security and signed webhook verification.</span>
+              <span class="tabular" id="wb-audit">schema_valid: true</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Studio Context + Expandable Core Capabilities -->
+    <section id="capabilities" class="systems-section">
+      <div class="container">
+        <div class="section-header-row">
+          <h2 class="section-title-dark">Practical, scalable software built for real business complexity.</h2>
+          <p class="section-desc-dark">
+            Every product combines structured schemas, fallback guardrails, and clear audit trails so your team retains full operational control.
+          </p>
+        </div>
+
+        <div class="systems-layout">
+          <figure class="studio-photo-card">
+            <img
+              src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=85"
+              alt="Engineers collaborating on enterprise software architecture"
+            />
+            <figcaption class="studio-photo-meta">
+              <h3>End-to-end systems engineering</h3>
+              <p>
+                We map operational bottlenecks, architect multi-tenant backend services, and ship reliable AI-powered software directly into daily workflows.
+              </p>
+            </figcaption>
+          </figure>
+
+          <div class="systems-index" id="systems-accordion">
+            <div class="index-row" data-open="true">
+              <button class="index-trigger" type="button" aria-expanded="true">
+                <span class="index-left">
+                  <span class="index-num tabular">01</span>
+                  <span class="index-name">Enterprise knowledge management</span>
+                </span>
+                <span class="index-toggle-mark tabular" aria-hidden="true">−</span>
+              </button>
+              <div class="index-panel">
                 <p>
-                    A document intelligence layer designed to help teams navigate complex information
-                    with greater context and traceability.
+                  Connect fragmented SOPs, contracts, policy manuals, and internal records into a role-aware retrieval engine. Every answer links directly to verified source passages.
                 </p>
-            </div>
-
-            <div class="cards">
-                <article class="card">
-                    <div class="icon">01</div>
-                    <h3>Hybrid Retrieval</h3>
-                    <p>Combine semantic similarity and keyword matching to surface relevant evidence across large document collections.</p>
-                </article>
-
-                <article class="card">
-                    <div class="icon">02</div>
-                    <h3>Graph-Based Context</h3>
-                    <p>Connect entities, clauses, definitions and references to uncover relationships that isolated search results can miss.</p>
-                </article>
-
-                <article class="card">
-                    <div class="icon">03</div>
-                    <h3>Evidence-Linked Answers</h3>
-                    <p>Generate contextual responses with source references, helping users inspect supporting passages and validate conclusions.</p>
-                </article>
-            </div>
-        </section>
-
-        <section class="content-section" id="approach">
-            <div class="approach">
-                <h2>Understand the document. Connect the evidence.</h2>
-                <p>
-                    Our approach brings document processing, hybrid retrieval, knowledge graphs and AI-powered reasoning
-                    into one coherent intelligence workflow. Designed with enterprise security, traceability and human verification in mind.
-                </p>
-            </div>
-        </section>
-
-        <section class="cta-section" id="contact">
-            <div class="cta-panel">
-                <div class="contact-copy">
-                    <div class="eyebrow">Start the conversation</div>
-                    <h2>Request an AI document intelligence consultation.</h2>
-                    <p>
-                        Tell us about your document workflows, compliance needs and the knowledge challenges you want to solve.
-                        We will get back to you through the contact details you provide.
-                    </p>
-                    <div class="contact-details" aria-label="Goodlad Twinstars contact details">
-                        <a href="tel:+917378965050">+91 73789 65050</a>
-                        <a href="mailto:goodladtwinstars@gmail.com">goodladtwinstars@gmail.com</a>
-                        <a href="https://www.linkedin.com/in/tejprakash-mirashi-06781a2a" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-                    </div>
+                <div class="index-tags">
+                  <span class="index-tag">Hybrid retrieval</span>
+                  <span class="index-tag">Knowledge graphs</span>
+                  <span class="index-tag">Evidence-linked answers</span>
                 </div>
-
-                <form id="contact-form" class="contact-form" novalidate aria-live="polite">
-                    <div class="form-grid">
-                        <div class="field">
-                            <label for="name">Name</label>
-                            <input id="name" name="name" type="text" maxlength="100" placeholder="Your name" required />
-                        </div>
-
-                        <div class="field">
-                            <label for="email">Work email</label>
-                            <input id="email" name="email" type="email" maxlength="150" placeholder="you@company.com" required />
-                        </div>
-                    </div>
-
-                    <div class="field">
-                        <label for="company">Company</label>
-                        <input id="company" name="company" type="text" maxlength="120" placeholder="Company or team" />
-                    </div>
-
-                    <div class="field">
-                        <label for="message">Project brief</label>
-                        <textarea id="message" name="message" maxlength="2000" placeholder="Describe your goals, urgency and document volume." required></textarea>
-                    </div>
-
-                    <div class="field honeypot" aria-hidden="true">
-                        <label for="website">Website</label>
-                        <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
-                    </div>
-
-                    <div class="field">
-                        <label for="consent">
-                            <input id="consent" name="consent" type="checkbox" required />
-                            I agree to be contacted about this enquiry.
-                        </label>
-                    </div>
-
-                    <button type="submit" class="btn primary">Send enquiry</button>
-                    <p class="form-error" id="form-error" aria-live="polite"></p>
-                    <p class="form-success" id="form-success" aria-live="polite"></p>
-                </form>
+              </div>
             </div>
-        </section>
-    </main>
 
-    <footer>
-        <span>© <span data-current-year></span> Goodlad Twinstars</span>
-        <div class="footer-contact" aria-label="Goodlad Twinstars contact links">
-            <a href="tel:+917378965050">+91 73789 65050</a>
-            <a href="mailto:goodladtwinstars@gmail.com">goodladtwinstars@gmail.com</a>
-            <a href="https://www.linkedin.com/in/tejprakash-mirashi-06781a2a" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-        </div>
-        <div class="footer-links">
-            <a href="privacy.html">Privacy</a>
-            <a href="terms.html">Terms</a>
-            <a href="robots.txt">Robots</a>
-            <a href="sitemap.xml">Sitemap</a>
-        </div>
-    </footer>
-</div>
+            <div class="index-row" data-open="false">
+              <button class="index-trigger" type="button" aria-expanded="false">
+                <span class="index-left">
+                  <span class="index-num tabular">02</span>
+                  <span class="index-name">WhatsApp &amp; voice automation</span>
+                </span>
+                <span class="index-toggle-mark tabular" aria-hidden="true">+</span>
+              </button>
+              <div class="index-panel">
+                <p>
+                  Unified multi-tenant messaging and voice systems that automate appointment scheduling, lead qualification, reminders, and customer inquiries across service businesses.
+                </p>
+                <div class="index-tags">
+                  <span class="index-tag">Meta Cloud API</span>
+                  <span class="index-tag">Voice receptionists</span>
+                  <span class="index-tag">Human handoff queues</span>
+                </div>
+              </div>
+            </div>
 
-<div class="cookie-banner" id="cookie-banner" aria-live="polite" role="dialog" aria-label="Cookie preferences">
+            <div class="index-row" data-open="false">
+              <button class="index-trigger" type="button" aria-expanded="false">
+                <span class="index-left">
+                  <span class="index-num tabular">03</span>
+                  <span class="index-name">Industry-specific business operations</span>
+                </span>
+                <span class="index-toggle-mark tabular" aria-hidden="true">+</span>
+              </button>
+              <div class="index-panel">
+                <p>
+                  Purpose-built operational software for clinics, salons, real estate agencies, schools, and growing enterprises—automating repetitive workflows without rigid templates.
+                </p>
+                <div class="index-tags">
+                  <span class="index-tag">Custom internal portals</span>
+                  <span class="index-tag">Automated reconciliation</span>
+                  <span class="index-tag">Audit logging</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="index-row" data-open="false">
+              <button class="index-trigger" type="button" aria-expanded="false">
+                <span class="index-left">
+                  <span class="index-num tabular">04</span>
+                  <span class="index-name">Intelligent business automation</span>
+                </span>
+                <span class="index-toggle-mark tabular" aria-hidden="true">+</span>
+              </button>
+              <div class="index-panel">
+                <p>
+                  Deterministic backend orchestration with strict schema validation, retry budgets, and human approval checkpoints before critical business actions execute.
+                </p>
+                <div class="index-tags">
+                  <span class="index-tag">API orchestration</span>
+                  <span class="index-tag">Approval gates</span>
+                  <span class="index-tag">Scalable workers</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: 4-Stage Engineering Approach -->
+    <section id="approach" class="process-section">
+      <div class="container">
+        <div class="section-header-row">
+          <h2 class="section-title-dark">From operational bottleneck to production software.</h2>
+          <p class="section-desc-dark">
+            Four structured engineering phases designed around security, traceability, and measurable business reliability.
+          </p>
+        </div>
+
+        <div class="process-grid">
+          <article class="process-card">
+            <div>
+              <div class="process-step-num tabular">Phase 01</div>
+              <h3>Workflow &amp; data audit</h3>
+              <p>Map manual handoffs, communication channels, and existing data sources to isolate high-leverage automation targets.</p>
+            </div>
+            <div class="process-artifact tabular">Deliverable: Architecture spec</div>
+          </article>
+
+          <article class="process-card">
+            <div>
+              <div class="process-step-num tabular">Phase 02</div>
+              <h3>Schema &amp; guardrail design</h3>
+              <p>Define strict API contracts, tenant isolation boundaries, and fallback rules before model integration begins.</p>
+            </div>
+            <div class="process-artifact tabular">Deliverable: API &amp; state contract</div>
+          </article>
+
+          <article class="process-card">
+            <div>
+              <div class="process-step-num tabular">Phase 03</div>
+              <h3>System build &amp; integration</h3>
+              <p>Develop backend services, WhatsApp and voice pipelines, knowledge engines, and operator dashboards with live telemetry.</p>
+            </div>
+            <div class="process-artifact tabular">Deliverable: Staging environment</div>
+          </article>
+
+          <article class="process-card">
+            <div>
+              <div class="process-step-num tabular">Phase 04</div>
+              <h3>Production rollout &amp; tuning</h3>
+              <p>Deploy with continuous monitoring, error alerting, and iterative accuracy refinement on live business traffic.</p>
+            </div>
+            <div class="process-artifact tabular">Deliverable: Production deployment</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Contact Form (Preserves exact IDs & Formspark wiring) -->
+    <section id="contact" class="intake-section">
+      <div class="container">
+        <div class="intake-box">
+          <div class="intake-info">
+            <div>
+              <h2>Start the conversation.</h2>
+              <p>
+                Tell us about your operational workflows, knowledge management needs, or automation goals. We will respond through the contact details you provide.
+              </p>
+            </div>
+
+            <div class="contact-details" aria-label="Goodlad Twinstars contact details">
+              <a href="tel:+917378965050">+91 73789 65050</a>
+              <a href="mailto:goodladtwinstars@gmail.com">goodladtwinstars@gmail.com</a>
+              <a href="https://www.linkedin.com/in/tejprakash-mirashi-06781a2a" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </div>
+          </div>
+
+          <form id="contact-form" class="contact-form" novalidate aria-live="polite">
+            <div class="form-grid">
+              <div class="field">
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" maxlength="100" placeholder="Your name" required />
+              </div>
+
+              <div class="field">
+                <label for="email">Work email</label>
+                <input id="email" name="email" type="email" maxlength="150" placeholder="you@company.com" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="company">Company</label>
+              <input id="company" name="company" type="text" maxlength="120" placeholder="Company or team" />
+            </div>
+
+            <div class="field">
+              <label for="message">Project brief</label>
+              <textarea id="message" name="message" maxlength="2000" placeholder="Describe your goals, workflows, or automation challenges." required></textarea>
+            </div>
+
+            <div class="field honeypot" aria-hidden="true">
+              <label for="website">Website</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="field">
+              <label class="consent-label" for="consent">
+                <input id="consent" name="consent" type="checkbox" required />
+                <span>I agree to be contacted about this enquiry.</span>
+              </label>
+            </div>
+
+            <div>
+              <button type="submit" class="btn-submit-ocean">Send enquiry</button>
+            </div>
+            <p class="form-error" id="form-error" aria-live="polite"></p>
+            <p class="form-success" id="form-success" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span data-current-year></span> Goodlad Twinstars</span>
+      <div class="footer-contact" aria-label="Goodlad Twinstars contact links">
+        <a href="tel:+917378965050">+91 73789 65050</a>
+        <a href="mailto:goodladtwinstars@gmail.com">goodladtwinstars@gmail.com</a>
+        <a href="https://www.linkedin.com/in/tejprakash-mirashi-06781a2a" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="robots.txt">Robots</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="cookie-banner" id="cookie-banner" aria-live="polite" role="dialog" aria-label="Cookie preferences">
     <p>
-        We use cookies only to remember your consent and improve basic site analytics if you choose to accept.
-        No marketing cookies are enabled by default.
+      We use cookies only to remember your consent and improve basic site analytics if you choose to accept.
+      No marketing cookies are enabled by default.
     </p>
     <div class="cookie-actions">
-        <button type="button" class="cookie-btn primary" data-cookie-consent="accept">Accept</button>
-        <button type="button" class="cookie-btn secondary" data-cookie-consent="decline">Decline</button>
+      <button type="button" class="cookie-btn primary" data-cookie-consent="accept">Accept</button>
+      <button type="button" class="cookie-btn secondary" data-cookie-consent="decline">Decline</button>
     </div>
-</div>
-
-<script>
-    // This script is intentionally soft-fail: no private keys, IDs, or backend endpoints are hard-coded.
-</script>
+  </div>
 </body>
 </html>
