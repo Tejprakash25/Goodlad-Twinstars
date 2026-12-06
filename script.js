@@ -19,6 +19,20 @@ document.addEventListener("DOMContentLoaded", () => {
     "(prefers-reduced-motion: reduce)"
   ).matches;
 
+  const heroLottieEl = document.getElementById("hero-lottie");
+  if (heroLottieEl && window.lottie && window.GOODLAD_HERO_ANIMATION) {
+    window.lottie.loadAnimation({
+      container: heroLottieEl,
+      renderer: "svg",
+      loop: true,
+      autoplay: !prefersReducedMotion,
+      animationData: window.GOODLAD_HERO_ANIMATION,
+      rendererSettings: {
+        preserveAspectRatio: "xMidYMid meet"
+      }
+    });
+  }
+
   const cookieKey = siteConfig.cookieConsentKey;
   const cookieBanner = document.getElementById("cookie-banner");
   const footerYear = document.querySelector("[data-current-year]");
