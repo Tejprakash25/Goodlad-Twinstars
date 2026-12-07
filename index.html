@@ -273,7 +273,7 @@
       line-height: 1.55;
       color: var(--muted-foreground);
       max-width: 54ch;
-      margin-bottom: 32px;
+      margin-bottom: 0;
     }
 
     .hero-actions {
@@ -281,7 +281,8 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 12px;
-      margin-bottom: 36px;
+      margin-top: 32px;
+      margin-bottom: 32px;
     }
 
     /* TARGET 2 OF 3 FOR AQUA GREEN (10%): PRIMARY CTA BUTTON ONLY */
@@ -331,10 +332,10 @@
 
     .hero-spec-strip {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       border-top: 1px solid var(--border);
-      padding-top: 20px;
-      gap: 16px;
+      padding-top: 24px;
+      gap: 32px;
     }
 
     .spec-item-label {
@@ -916,6 +917,145 @@
       font-weight: 500;
     }
 
+    /* Broken Automation Workflow Check Section (Ice Blue 60% / Ocean 30% — Zero Aqua Green) */
+    .workflow-check-section {
+      padding-top: 64px;
+      padding-bottom: 64px;
+      border-bottom: 1px solid var(--border);
+      background-color: var(--background);
+    }
+
+    .workflow-check-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .workflow-promise-card {
+      padding: 24px;
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .workflow-promise-card h3 {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ocean-deep);
+    }
+
+    .workflow-promise-card p {
+      font-size: 14px;
+      color: var(--muted-foreground);
+      line-height: 1.55;
+    }
+
+    .workflow-deliverables {
+      list-style: none;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--ocean-deep);
+    }
+
+    .workflow-form-card {
+      padding: 28px;
+      background-color: var(--card);
+      border: 1px solid var(--ocean);
+      border-radius: var(--radius-md);
+      display: grid;
+      gap: 18px;
+    }
+
+    .workflow-bottleneck {
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+
+    .workflow-bottleneck legend {
+      margin-bottom: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ocean-deep);
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .choice-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 40px;
+      padding: 8px 12px;
+      background-color: var(--background);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      color: var(--ocean-deep);
+      cursor: pointer;
+      transition: border-color 160ms var(--ease-tactile), background-color 160ms var(--ease-tactile);
+    }
+
+    .choice-option:hover {
+      border-color: var(--ocean);
+      background-color: var(--background-subtle);
+    }
+
+    .choice-option input {
+      accent-color: var(--ocean);
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .workflow-form-card select {
+      width: 100%;
+      height: 38px;
+      padding: 0 12px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--ocean-deep);
+      background-color: var(--background);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .workflow-form-card select:focus {
+      outline: none;
+      border-color: var(--ocean);
+    }
+
+    .workflow-form-status {
+      min-height: 18px;
+      font-size: 13px;
+      color: var(--muted-foreground);
+    }
+
+    @media (max-width: 960px) {
+      .workflow-check-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .choice-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
     /* Footer */
     .site-footer {
       border-top: 1px solid var(--border);
@@ -1025,6 +1165,27 @@
       background-color: var(--ocean);
     }
 
+    .scroll-effects-ready .scroll-reveal {
+      opacity: 0;
+      filter: blur(8px);
+      transform: translate3d(0, 24px, 0);
+      transition: opacity 600ms ease, filter 600ms ease, transform 600ms ease;
+    }
+
+    .scroll-effects-ready .scroll-reveal.is-visible {
+      opacity: 1;
+      filter: blur(0);
+      transform: translate3d(0, 0, 0);
+    }
+
+    .scroll-parallax {
+      transform: translate3d(0, var(--parallax-y, 0px), 0);
+    }
+
+    .studio-photo-card img.scroll-parallax {
+      transform: translate3d(0, var(--parallax-y, 0px), 0) scale(1.04);
+    }
+
     @media (max-width: 960px) {
       .hero-grid,
       .workbench-shell,
@@ -1047,6 +1208,10 @@
       .process-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
+
+      .hero-spec-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     @media (max-width: 1023px) {
@@ -1064,14 +1229,23 @@
     }
 
     @media (max-width: 640px) {
+      .scroll-effects-ready .scroll-reveal {
+        filter: blur(6px);
+        transform: translate3d(0, 16px, 0);
+      }
+
+      .scroll-parallax,
+      .studio-photo-card img.scroll-parallax {
+        transform: none;
+      }
+
       .nav-links {
         display: none;
       }
 
       .stage-grid,
       .process-grid,
-      .form-grid,
-      .hero-spec-strip {
+      .form-grid {
         grid-template-columns: minmax(0, 1fr);
       }
 
@@ -1086,6 +1260,17 @@
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
+      }
+
+      .scroll-effects-ready .scroll-reveal {
+        opacity: 1;
+        filter: none;
+        transform: none;
+      }
+
+      .scroll-parallax,
+      .studio-photo-card img.scroll-parallax {
+        transform: none;
       }
     }
   </style>
@@ -1112,56 +1297,63 @@
         <a href="privacy.html" class="nav-link">Privacy</a>
       </nav>
 
-      <a href="#contact" class="btn-secondary-nav">Contact us</a>
+      <a href="#contact" class="btn-secondary-nav">Get Started</a>
     </div>
   </header>
 
   <main id="top">
     <!-- Section 1: Hero -->
     <section class="hero-section" id="platform">
-      <div class="container hero-grid">
-        <div>
-          <div class="hero-meta-tag">
-            <span>Enterprise AI &amp; intelligent business automation</span>
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-meta-tag">
+              <span>Enterprise AI &amp; intelligent business automation</span>
+            </div>
+
+            <h1 class="hero-title">
+              Software systems that run business <span class="focal-word">operations</span> autonomously.
+            </h1>
+
+            <p class="hero-lead">
+              Goodlad Twinstars is an early-stage venture building AI-powered products for enterprise knowledge management, WhatsApp and voice automation, and industry-specific business operations through practical, scalable software.
+            </p>
           </div>
 
-          <h1 class="hero-title">
-            Software systems that run business <span class="focal-word">operations</span> autonomously.
-          </h1>
-
-          <p class="hero-lead">
-            Goodlad Twinstars is an early-stage venture building AI-powered products for enterprise knowledge management, WhatsApp and voice automation, and industry-specific business operations through practical, scalable software.
-          </p>
-
-          <div class="hero-actions">
-            <!-- Primary CTA: 1 of 3 elements using Aqua Green (#2FD3A0) -->
-            <a href="#contact" class="btn-primary-focal" id="magnetic-cta">
-              <span>Request a consultation</span>
-              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <path d="M3.5 8h9M8.5 4l4 4-4 4" />
-              </svg>
-            </a>
-            <a href="#workbench" class="btn-ghost-ocean">Inspect live payloads</a>
-          </div>
-
-          <div class="hero-spec-strip">
-            <div>
-              <div class="spec-item-label">Knowledge systems</div>
-              <div class="spec-item-value tabular">Hybrid RAG &amp; Graph</div>
-            </div>
-            <div>
-              <div class="spec-item-label">Automation channels</div>
-              <div class="spec-item-value tabular">WhatsApp &amp; Voice AI</div>
-            </div>
-            <div>
-              <div class="spec-item-label">Architecture</div>
-              <div class="spec-item-value tabular">Multi-tenant scalable</div>
-            </div>
+          <div class="hero-media-column">
+            <div id="hero-lottie" style="width: 100%; height: 100%; position: relative; z-index: 1;" aria-label="Online business automation animation"></div>
           </div>
         </div>
 
-        <div class="hero-media-column">
-          <div id="hero-lottie" style="width: 100%; height: 100%; position: relative; z-index: 1;" aria-label="Online business automation animation"></div>
+        <div class="hero-actions">
+          <!-- Primary CTA: 1 of 3 elements using Aqua Green (#2FD3A0) -->
+          <a href="#contact" class="btn-primary-focal" id="magnetic-cta">
+            <span>Request a consultation</span>
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M3.5 8h9M8.5 4l4 4-4 4" />
+            </svg>
+          </a>
+          <a href="#workbench" class="btn-ghost-ocean">Inspect live payloads</a>
+          <a href="#broken-workflow" class="btn-ghost-ocean">Submit a broken automation workflow</a>
+        </div>
+
+        <div class="hero-spec-strip">
+          <div>
+            <div class="spec-item-label">Knowledge systems</div>
+            <div class="spec-item-value tabular">Hybrid RAG &amp; Graph</div>
+          </div>
+          <div>
+            <div class="spec-item-label">Automation channels</div>
+            <div class="spec-item-value tabular">WhatsApp &amp; Voice AI</div>
+          </div>
+          <div>
+            <div class="spec-item-label">Architecture</div>
+            <div class="spec-item-value tabular">Multi-tenant scalable</div>
+          </div>
+          <div>
+            <div class="spec-item-label">Workflow audit</div>
+            <div class="spec-item-value tabular">1-page blueprint</div>
+          </div>
         </div>
       </div>
     </section>
@@ -1230,6 +1422,97 @@
               <span class="tabular" id="wb-audit">schema_valid: true</span>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2.5: Submit a Broken Automation Workflow -->
+    <section id="broken-workflow" class="workflow-check-section">
+      <div class="container">
+        <div class="section-header-row">
+          <h2 class="section-title-dark">Submit a broken automation workflow.</h2>
+          <p class="section-desc-dark">
+            Tell us where manual handoffs or brittle scripts slow your team down. We will send back a 1-page architecture blueprint showing whether it is worth automating and how to wire it reliably.
+          </p>
+        </div>
+
+        <div class="workflow-check-grid">
+          <aside class="workflow-promise-card">
+            <h3>What you receive back</h3>
+            <p>
+              No sales deck or generic pitch. A systems engineer reviews your workflow and replies with a plain-English technical breakdown within 48 hours.
+            </p>
+            <ul class="workflow-deliverables">
+              <li>01. Root-cause map of where leads, messages, or data drop</li>
+              <li>02. Recommended stack, fallback guardrails, and human handoff rules</li>
+              <li>03. Honest build vs. skip verdict with realistic timeline</li>
+            </ul>
+          </aside>
+
+          <form id="broken-workflow-form" class="workflow-form-card" novalidate aria-live="polite">
+            <fieldset class="field workflow-bottleneck">
+              <legend>Where does the workflow break most often?</legend>
+              <div class="choice-grid">
+                <label class="choice-option">
+                  <input type="radio" name="bottleneck" value="Missed WhatsApp or call leads" checked />
+                  <span>Missed WhatsApp or call leads</span>
+                </label>
+                <label class="choice-option">
+                  <input type="radio" name="bottleneck" value="Manual appointment scheduling" />
+                  <span>Manual appointment scheduling</span>
+                </label>
+                <label class="choice-option">
+                  <input type="radio" name="bottleneck" value="Searching internal PDFs & SOPs" />
+                  <span>Searching internal PDFs &amp; SOPs</span>
+                </label>
+                <label class="choice-option">
+                  <input type="radio" name="bottleneck" value="Invoicing, billing & follow-ups" />
+                  <span>Invoicing, billing &amp; follow-ups</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="wf-industry">Industry / business type</label>
+                <select id="wf-industry" name="industry">
+                  <option value="Clinic / Healthcare">Clinic / Dental / Diagnostics</option>
+                  <option value="Real Estate">Real estate agency</option>
+                  <option value="Education / Preschool">School / Coaching / Preschool</option>
+                  <option value="Enterprise / Operations">Enterprise operations / Finance</option>
+                  <option value="Other">Other service business</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="wf-email">Email for your 1-page blueprint</label>
+                <input id="wf-email" name="email" type="email" maxlength="150" placeholder="you@company.com" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="wf-details">What currently fails or takes too long?</label>
+              <textarea id="wf-details" name="details" maxlength="1500" placeholder="Example: Patients message on WhatsApp after 8 PM and nobody replies until next morning, or our current bot loops when someone asks to reschedule..." required></textarea>
+            </div>
+
+            <div class="field honeypot" aria-hidden="true">
+              <label for="wf-website">Website</label>
+              <input id="wf-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="field">
+              <label class="consent-label" for="wf-consent">
+                <input id="wf-consent" name="consent" type="checkbox" required />
+                <span>I agree to share this workflow description and receive a response.</span>
+              </label>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px;">
+              <button type="submit" class="btn-submit-ocean">Send workflow for review</button>
+              <p class="form-error" id="wf-error" aria-live="polite"></p>
+              <p class="form-success" id="wf-success" aria-live="polite"></p>
+            </div>
+          </form>
         </div>
       </div>
     </section>
@@ -1456,6 +1739,7 @@
         </div>
       </div>
     </section>
+
   </main>
 
   <footer class="site-footer">

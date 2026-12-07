@@ -33,6 +33,56 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  if (!prefersReducedMotion && "IntersectionObserver" in window) {
+    const revealTargets = document.querySelectorAll(
+      ".hero-meta-tag, .hero-title, .hero-lead, .hero-actions, .hero-spec-strip, .hero-media-column, .section-header-row, .workbench-shell, .studio-photo-card, .systems-index, .process-card, .intake-box, .workflow-promise-card, .workflow-form-card, .footer-inner"
+    );
+
+    if (revealTargets.length) {
+      revealTargets.forEach((element) => element.classList.add("scroll-reveal"));
+      document.documentElement.classList.add("scroll-effects-ready");
+
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+          } else {
+            entry.target.classList.remove("is-visible");
+          }
+        });
+      }, { threshold: 0.08, rootMargin: "0px 0px -8% 0px" });
+
+      revealTargets.forEach((element) => revealObserver.observe(element));
+    }
+
+    const parallaxTargets = [...document.querySelectorAll("#hero-lottie, .studio-photo-card img")];
+    parallaxTargets.forEach((element) => element.classList.add("scroll-parallax"));
+
+    if (parallaxTargets.length) {
+      let parallaxFrame = 0;
+
+      const updateParallax = () => {
+        parallaxFrame = 0;
+        parallaxTargets.forEach((element) => {
+          const rect = element.getBoundingClientRect();
+          if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+
+          const distanceFromCenter = window.innerHeight / 2 - (rect.top + rect.height / 2);
+          const offset = Math.max(-14, Math.min(14, distanceFromCenter * 0.035));
+          element.style.setProperty("--parallax-y", `${offset.toFixed(1)}px`);
+        });
+      };
+
+      const scheduleParallax = () => {
+        if (!parallaxFrame) parallaxFrame = window.requestAnimationFrame(updateParallax);
+      };
+
+      window.addEventListener("scroll", scheduleParallax, { passive: true });
+      window.addEventListener("resize", scheduleParallax, { passive: true });
+      scheduleParallax();
+    }
+  }
+
   const cookieKey = siteConfig.cookieConsentKey;
   const cookieBanner = document.getElementById("cookie-banner");
   const footerYear = document.querySelector("[data-current-year]");
@@ -408,6 +458,113 @@ document.addEventListener("DOMContentLoaded", () => {
         field.addEventListener(eventName, () => {
           field.setAttribute("aria-invalid", "false");
           formError.textContent = "";
+        });
+      });
+    });
+  }
+
+  const workflowForm = document.getElementById("broken-workflow-form");
+  if (workflowForm) {
+    const workflowError = document.getElementById("wf-error");
+    const workflowSuccess = document.getElementById("wf-success");
+    const workflowFields = {
+      email: workflowForm.querySelector("#wf-email"),
+      details: workflowForm.querySelector("#wf-details"),
+      consent: workflowForm.querySelector("#wf-consent"),
+      honeypot: workflowForm.querySelector("#wf-website")
+    };
+
+    function setWorkflowError(field, message) {
+      if (field) field.setAttribute("aria-invalid", String(Boolean(message)));
+      workflowError.textContent = message;
+      if (field) field.focus();
+    }
+
+    workflowForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      workflowError.textContent = "";
+      workflowSuccess.textContent = "";
+
+      if (workflowFields.honeypot?.value.trim()) {
+        workflowError.textContent = "Request blocked.";
+        return;
+      }
+
+      const email = workflowFields.email?.value.trim() || "";
+      const details = workflowFields.details?.value.trim() || "";
+      const consent = Boolean(workflowFields.consent?.checked);
+      const industry = workflowForm.querySelector("#wf-industry")?.value || "";
+      const bottleneck = workflowForm.querySelector('input[name="bottleneck"]:checked')?.value || "";
+
+      if (email.length > 150 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setWorkflowError(workflowFields.email, "Enter a valid email address.");
+        return;
+      }
+      if (details.length < 15) {
+        setWorkflowError(workflowFields.details, "Please add a short description of what breaks (at least 15 characters).");
+        return;
+      }
+      if (!consent) {
+        setWorkflowError(workflowFields.consent, "Please confirm that you want to share this workflow and receive a response.");
+        return;
+      }
+      if (!siteConfig.formEndpoint) {
+        workflowError.textContent = "The form is not connected yet. Please configure a form endpoint before launch.";
+        return;
+      }
+
+      let lastSubmit = 0;
+      try {
+        lastSubmit = Number(localStorage.getItem(lastSubmitKey) || 0);
+      } catch (_) {
+        // Continue without storage-based protection.
+      }
+      const remaining = 30000 - (Date.now() - lastSubmit);
+      if (remaining > 0) {
+        workflowError.textContent = `Please wait ${Math.ceil(remaining / 1000)} seconds before trying again.`;
+        return;
+      }
+
+      const submitButton = workflowForm.querySelector('[type="submit"]');
+      if (submitButton) submitButton.disabled = true;
+      const payload = {
+        formType: "broken_automation_workflow",
+        bottleneck,
+        industry,
+        email,
+        details,
+        consent,
+        submittedAt: new Date().toISOString()
+      };
+
+      try {
+        const response = await fetch(siteConfig.formEndpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          mode: "cors",
+          cache: "no-store",
+          body: JSON.stringify(payload)
+        });
+        if (!response.ok) throw new Error("Submission failed");
+        try {
+          localStorage.setItem(lastSubmitKey, String(Date.now()));
+        } catch (_) {
+          // Storage may be unavailable.
+        }
+        workflowSuccess.textContent = "Workflow logged. Your 1-page blueprint will arrive within 48 hours.";
+        workflowForm.reset();
+      } catch (_) {
+        workflowError.textContent = "Could not submit right now. Please try again shortly.";
+      } finally {
+        if (submitButton) submitButton.disabled = false;
+      }
+    });
+
+    workflowForm.querySelectorAll("input, textarea, select").forEach((field) => {
+      ["input", "change"].forEach((eventName) => {
+        field.addEventListener(eventName, () => {
+          field.setAttribute("aria-invalid", "false");
+          workflowError.textContent = "";
         });
       });
     });
