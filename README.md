@@ -152,3 +152,6 @@ Recommended final production launch checklist
 - verify mobile responsiveness and contrast
 - verify page speed with Lighthouse or equivalent
 - verify privacy and terms pages are linked from the footer and where required
+
+Business perspective :
+- Shipped website live on cloudfare pages 
